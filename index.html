@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mira">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Mira Messenger</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101827;--panel:#1b2638;--blue:#2878f0;--muted:#9ca3af}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;gap:11px;border-bottom:1px solid #293447;position:sticky;top:0;background:var(--bg);z-index:2}
+    .logo{width:38px;height:38px;border-radius:13px;background:var(--blue);display:grid;place-items:center;font-size:23px}
+    h1{font-size:23px;margin:0}main{padding:14px 14px 100px;max-width:680px;margin:auto}
+    nav{display:flex;gap:7px;margin:4px 0 15px}nav button{flex:1;background:transparent;color:#cbd5e1;border:0;padding:11px 5px;border-radius:12px;font-size:14px}
+    nav button.active{background:var(--blue);color:white}
+    .item{display:flex;align-items:center;gap:12px;background:var(--panel);padding:12px;border-radius:15px;margin:8px 0;width:100%;border:0;color:white;text-align:left}
+    .avatar{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:#3978d8;font-weight:700;font-size:18px}
+    .meta{flex:1;min-width:0}.meta b{display:block;margin-bottom:4px}.meta small{color:var(--muted)}
+    .chatbox{margin-top:16px;background:#141f30;border-radius:17px;padding:13px}
+    .bubble{padding:10px 12px;border-radius:15px;margin:8px 0;max-width:85%;background:#374151;width:fit-content}
+    .bubble.mine{background:var(--blue);margin-left:auto}
+    .composer{display:flex;gap:7px;margin-top:12px}.composer input{min-width:0;flex:1;background:#263449;border:0;border-radius:24px;padding:13px;color:white;font-size:16px}
+    button.send{border:0;border-radius:50%;width:44px;background:var(--blue);color:white;font-size:20px}
+    .hint{color:var(--muted);font-size:12px;line-height:1.45;margin:14px 2px}
+    .bottom{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#111b2b;border-top:1px solid #293447;display:flex;justify-content:space-around}
+    .bottom button{background:none;border:0;color:#aab6c8;font-size:12px}.bottom button span{display:block;font-size:21px;margin-bottom:3px}
+    .bottom button.active{color:#69a2ff}
+    .empty{color:var(--muted);padding:20px;text-align:center}
+  </style>
+</head>
+<body>
+<header><div class="logo">✉</div><h1>Mira Messenger</h1></header>
+<main>
+  <nav id="tabs">
+    <button class="active" data-tab="chats">Чаты</button>
+    <button data-tab="channels">Каналы</button>
+    <button data-tab="contacts">Контакты</button>
+  </nav>
+  <section id="content"></section>
+  <p class="hint">Демо-версия: сообщения сохраняются только в памяти этой страницы. Настоящие аккаунты, доставка сообщений, голосовые записи и звонки пока не подключены. Это отдельный мессенджер, не клиент MAX.</p>
+</main>
+<div class="bottom">
+  <button class="active" data-tab="chats"><span>💬</span>Чаты</button>
+  <button data-tab="channels"><span>📢</span>Каналы</button>
+  <button data-tab="contacts"><span>👥</span>Контакты</button>
+</div>
+<script>
+const people=[["Александр","Привет! Как дела?","А","#3978d8"],["Мама","Доброе утро ❤️","М","#8b5cf6"],["Друзья ❤️","Сегодня встречаемся?","Д","#c06b3e"],["Работа","Документы отправлены","Р","#168b78"]];
+let activeTab="chats",activeChat="Александр",sent=[];
+const content=document.querySelector("#content");
+function render(){
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===activeTab));
+ if(activeTab==="chats"){
+  content.innerHTML=people.map(p=>`<button class="item" data-person="${p[0]}"><span class="avatar" style="background:${p[3]}">${p[2]}</span><span class="meta"><b>${p[0]}</b><small>${p[1]}</small></span><small>10:42</small></button>`).join("")+
+  `<div class="chatbox"><b>Диалог: ${activeChat}</b><div class="bubble mine">Привет! Это Mira Messenger 👋</div><div class="bubble">Привет! Как дела?</div>${sent.map(s=>`<div class="bubble mine">${escapeHtml(s)}</div>`).join("")}<div class="composer"><input id="msg" placeholder="Сообщение..." autocomplete="off"><button class="send" id="send">➤</button></div><div class="composer"><button class="item" id="voice">🎙 Голосовое (демо)</button><button class="item" id="call">📞 Звонок (демо)</button></div></div>`;
+  content.querySelectorAll("[data-person]").forEach(b=>b.onclick=()=>{activeChat=b.dataset.person;render()});
+  document.querySelector("#send").onclick=send;
+  document.querySelector("#msg").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+  document.querySelector("#voice").onclick=()=>alert("Запись голоса появится в следующей версии.");
+  document.querySelector("#call").onclick=()=>alert("Звонки появятся после подключения сервера.");
+ }else if(activeTab==="channels"){
+  content.innerHTML=[["Новости","12 000 подписчиков","📰"],["Технологии","8 400 подписчиков","💻"],["Музыка","5 300 подписчиков","🎵"],["Mira Updates","Обновления приложения","📣"]].map(c=>`<div class="item"><span class="avatar">${c[2]}</span><span class="meta"><b>${c[0]}</b><small>${c[1]}</small></span></div>`).join("");
+ }else{
+  content.innerHTML=people.map(p=>`<div class="item"><span class="avatar" style="background:${p[3]}">${p[2]}</span><span class="meta"><b>${p[0]}</b><small>Контакт Mira (демо)</small></span></div>`).join("");
+ }
+}
+function send(){const i=document.querySelector("#msg");if(i&&i.value.trim()){sent.push(i.value.trim());render()}}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{activeTab=b.dataset.tab;render()}));
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>
