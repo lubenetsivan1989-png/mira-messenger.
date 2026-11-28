@@ -4,67 +4,407 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#090d18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mira">
 <link rel="manifest" href="manifest.json">
 <title>Mira Messenger</title>
+
 <style>
-:root{color-scheme:dark;--bg:#101827;--panel:#1b2638;--blue:#2878f0;--muted:#9ca3af}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:calc(16px + env(safe-area-inset-top)) 18px 16px;background:var(--bg);border-bottom:1px solid #293447}
-h1{font-size:23px;margin:0}
-main{max-width:680px;margin:auto;padding:16px 14px 40px}
-.panel{background:var(--panel);padding:18px;border-radius:17px;margin-top:16px}
-input{display:block;width:100%;padding:14px;margin:10px 0;background:#263449;border:1px solid #39475d;border-radius:12px;color:white;font-size:16px}
-button{border:0;border-radius:12px;padding:13px;background:var(--blue);color:white;font-size:15px;cursor:pointer}
-button:disabled{opacity:.5}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-#status{margin-top:12px;color:#a8c7ff;white-space:pre-wrap}
-#messages{display:flex;flex-direction:column;gap:9px;margin:16px 0;max-height:55vh;overflow-y:auto}
-.message{background:#374151;border-radius:14px;padding:10px 12px;max-width:88%;overflow-wrap:anywhere}
-.message.mine{background:var(--blue);align-self:flex-end}
-.message small{display:block;color:#d4deed;font-size:11px;margin-bottom:5px}
-.composer{display:flex;gap:8px;align-items:center}
-.composer input{flex:1;min-width:0;margin:0}
-.composer button{height:48px}
-.hidden{display:none!important}
+:root {
+  color-scheme: dark;
+  --bg: #090d18;
+  --surface: #121a2a;
+  --surface2: #1b263b;
+  --border: rgba(148,163,184,.13);
+  --blue: #287cff;
+  --purple: #7545f5;
+  --text: #f5f7ff;
+  --muted: #929db5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 10% 0%, #17274b 0, transparent 38%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.hidden { display: none !important; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: calc(13px + env(safe-area-inset-top)) 17px 13px;
+  background: rgba(9,13,24,.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#05c7f5,#7044f5);
+  font-size: 25px;
+  font-weight: 900;
+  box-shadow: 0 5px 25px #287cff45;
+}
+
+main {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  padding: 18px 14px calc(28px + env(safe-area-inset-bottom));
+}
+
+.panel {
+  background: linear-gradient(145deg,#172238,#101827);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 15px 45px #00000025;
+}
+
+h2 {
+  margin: 0 0 9px;
+  font-size: 25px;
+  letter-spacing: -.6px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 16px;
+  margin: 9px 0;
+  background: #0c1424;
+  border: 1px solid #293751;
+  border-radius: 15px;
+  outline: none;
+  color: white;
+  font-size: 16px;
+}
+
+input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #287cff20;
+}
+
+button {
+  border: 0;
+  border-radius: 15px;
+  padding: 14px 18px;
+  color: white;
+  background: linear-gradient(120deg,var(--blue),var(--purple));
+  font-weight: 700;
+  transition: opacity .2s, transform .2s;
+}
+
+button:active { transform: scale(.97); }
+button:disabled { opacity: .5; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.actions button { flex: 1; }
+
+.secondary {
+  background: #26334b;
+  border: 1px solid var(--border);
+}
+
+#status {
+  color: #a9c8ff;
+  white-space: pre-wrap;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.chat-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-avatar {
+  width: 51px;
+  height: 51px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#087cf7,#6542ef);
+  font-size: 23px;
+}
+
+.chat-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-title h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.online {
+  color: #49d69a;
+  font-size: 12px;
+}
+
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.account-email {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.logout {
+  padding: 9px 13px;
+  font-size: 12px;
+  background: #29364d;
+  flex-shrink: 0;
+}
+
+.chat-heading {
+  margin-top: 17px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.chat-description {
+  margin: 5px 0 12px;
+}
+
+#messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 15px 0;
+  height: min(52vh, 570px);
+  min-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 5px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #394966 transparent;
+}
+
+.message {
+  max-width: 85%;
+  width: fit-content;
+  padding: 12px 15px;
+  background: #222e44;
+  border: 1px solid #ffffff0b;
+  border-radius: 7px 19px 19px 19px;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  animation: appear .2s ease-out;
+}
+
+.message.mine {
+  align-self: flex-end;
+  background: linear-gradient(135deg,#176be6,#5944e9);
+  border-radius: 19px 7px 19px 19px;
+}
+
+.message small {
+  display: block;
+  color: #a9c9ff;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.message.mine small { color: #dceaff; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px;
+  background: #0b1322;
+  border: 1px solid #34415b;
+  border-radius: 20px;
+}
+
+.composer input {
+  flex: 1;
+  width: 0;
+  margin: 0;
+  padding: 12px 7px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.composer input:focus { box-shadow: none; }
+
+.composer button {
+  width: 47px;
+  height: 47px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 16px;
+  font-size: 22px;
+}
+
+#chatStatus {
+  text-align: center;
+  min-height: 18px;
+  margin: 11px 0 0;
+}
+
+.footer-note {
+  text-align: center;
+  color: #63718a;
+  font-size: 11px;
+  margin-top: 17px;
+}
+
+@media (min-width: 700px) {
+  main { padding-top: 30px; }
+  .panel { padding: 25px; }
+  #messages { height: 55vh; }
+}
+
+@media (max-width: 380px) {
+  main { padding-left: 10px; padding-right: 10px; }
+  .panel { padding: 15px; border-radius: 20px; }
+  .brand { font-size: 17px; }
+  .message { max-width: 91%; }
+}
 </style>
 </head>
+
 <body>
-<header><h1>✉ Mira Messenger</h1></header>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">M</div>
+      <span>Mira Messenger</span>
+    </div>
+    <span style="font-size:12px;color:#8f9bb5">✦ Общение без границ</span>
+  </div>
+</header>
+
 <main>
+
 <section id="auth" class="panel">
-<h2>Добро пожаловать в Mira</h2>
-<p class="muted">Создай аккаунт или войди, чтобы общаться.</p>
-<input id="email" type="email" placeholder="Электронная почта" autocomplete="email">
-<input id="password" type="password" placeholder="Пароль" autocomplete="current-password">
-<div class="actions">
-<button id="register">Регистрация</button>
-<button id="login">Войти</button>
-</div>
-<p id="status"></p>
+  <div style="font-size:35px;margin-bottom:12px">👋</div>
+  <h2>Добро пожаловать!</h2>
+  <p class="muted">
+    Войди в Mira или создай аккаунт,
+    чтобы общаться с друзьями.
+  </p>
+
+  <input id="email" type="email"
+    placeholder="Электронная почта"
+    autocomplete="email">
+
+  <input id="password" type="password"
+    placeholder="Пароль"
+    autocomplete="current-password">
+
+  <div class="actions">
+    <button id="register">Регистрация</button>
+    <button id="login" class="secondary">Войти</button>
+  </div>
+
+  <p id="status"></p>
+  <p class="footer-note">Mira Messenger · Твой мир общения 💙</p>
 </section>
 
 <section id="chat" class="hidden">
-<div class="panel">
-<div class="actions">
-<strong id="account" style="flex:1;align-self:center"></strong>
-<button id="logout">Выйти</button>
-</div>
-<h2>Общий чат</h2>
-<p class="muted">Сообщения видны всем вошедшим пользователям Mira.</p>
-<div id="messages"></div>
-<div class="composer">
-<input id="message" placeholder="Напиши сообщение..." maxlength="2000">
-<button id="send">➤</button>
-</div>
-<p id="chatStatus" class="muted"></p>
-</div>
+  <div class="panel">
+
+    <div class="account-row">
+      <span id="account" class="account-email"></span>
+      <button id="logout" class="logout">Выйти ↗</button>
+    </div>
+
+    <div class="chat-top">
+      <div class="chat-avatar">👥</div>
+      <div class="chat-title">
+        <h2>Общий чат</h2>
+        <span class="online">● Mira Messenger</span>
+      </div>
+      <span style="font-size:23px">⋮</span>
+    </div>
+
+    <div class="chat-heading">Сообщения</div>
+    <p class="muted chat-description">
+      Общайся с пользователями Mira в реальном времени.
+    </p>
+
+    <div id="messages"></div>
+
+    <div class="composer">
+      <input id="message"
+        placeholder="Написать сообщение..."
+        maxlength="2000"
+        autocomplete="off">
+      <button id="send" aria-label="Отправить">➤</button>
+    </div>
+
+    <p id="chatStatus" class="muted"></p>
+    <p class="footer-note">Mira Messenger 💙</p>
+  </div>
 </section>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
