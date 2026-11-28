@@ -12,10 +12,8 @@
 
 <style>
 :root {
-  color-scheme: dark;
+  color-scheme:dark;
   --bg:#090d18;
-  --surface:#121a2a;
-  --surface2:#1b263b;
   --border:rgba(148,163,184,.13);
   --blue:#287cff;
   --purple:#7545f5;
@@ -24,8 +22,7 @@
 }
 * {box-sizing:border-box}
 body {
-  margin:0;
-  min-height:100dvh;
+  margin:0;min-height:100dvh;
   background:radial-gradient(ellipse at 10% 0%,#17274b 0,transparent 38%),var(--bg);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -34,119 +31,75 @@ button,input,textarea {font:inherit}
 button {cursor:pointer}
 .hidden {display:none!important}
 header {
-  position:sticky;
-  top:0;
-  z-index:5;
+  position:sticky;top:0;z-index:5;
   padding:calc(13px + env(safe-area-inset-top)) 17px 13px;
   background:rgba(9,13,24,.92);
   backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
 }
 .header-inner {
-  max-width:760px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+  max-width:760px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.brand {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-size:19px;
-  font-weight:800;
-  letter-spacing:-.5px;
-}
+.brand {display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800}
 .logo {
-  width:42px;height:42px;
-  border-radius:15px;
+  width:42px;height:42px;border-radius:15px;
   display:grid;place-items:center;
   background:linear-gradient(135deg,#05c7f5,#7044f5);
   font-size:25px;font-weight:900;
-  box-shadow:0 5px 25px #287cff45;
 }
-main {
-  width:100%;
-  max-width:760px;
-  margin:auto;
-  padding:18px 14px calc(28px + env(safe-area-inset-bottom));
-}
+main {width:100%;max-width:760px;margin:auto;padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
 .panel {
   background:linear-gradient(145deg,#172238,#101827);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:20px;
-  box-shadow:0 15px 45px #00000025;
+  border:1px solid var(--border);border-radius:24px;
+  padding:20px;box-shadow:0 15px 45px #00000025;
 }
-h2 {margin:0 0 9px;font-size:25px;letter-spacing:-.6px}
+h2 {margin:0 0 9px;font-size:25px}
 .muted {color:var(--muted);font-size:13px;line-height:1.5}
 input,textarea {
-  width:100%;
-  min-width:0;
-  padding:15px 16px;
-  margin:9px 0;
-  background:#0c1424;
-  border:1px solid #293751;
-  border-radius:15px;
-  outline:none;
-  color:white;
-  font-size:16px;
+  width:100%;min-width:0;padding:15px 16px;margin:9px 0;
+  background:#0c1424;border:1px solid #293751;border-radius:15px;
+  outline:none;color:white;font-size:16px;
 }
 textarea {resize:vertical;min-height:75px}
-input:focus,textarea:focus {
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px #287cff20;
-}
+input:focus,textarea:focus {border-color:var(--blue);box-shadow:0 0 0 3px #287cff20}
 button {
-  border:0;border-radius:15px;
-  padding:14px 18px;color:white;
+  border:0;border-radius:15px;padding:14px 18px;color:white;
   background:linear-gradient(120deg,var(--blue),var(--purple));
   font-weight:700;
-  transition:opacity .2s,transform .2s;
 }
-button:active {transform:scale(.97)}
 button:disabled {opacity:.5}
 .actions {display:flex;gap:10px;margin-top:12px}
 .actions button {flex:1}
 .secondary {background:#26334b;border:1px solid var(--border)}
 #status {color:#a9c8ff;white-space:pre-wrap;margin-top:14px;font-size:13px}
-.account-row {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;margin-bottom:15px;
-}
-.account-email {
-  font-size:12px;color:var(--muted);overflow-wrap:anywhere;
-}
+.account-row {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.account-email {font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .logout {padding:9px 13px;font-size:12px;background:#29364d;flex-shrink:0}
 .profile-card {
-  padding:16px;
-  margin-bottom:17px;
-  border-radius:19px;
-  background:#0d1728;
-  border:1px solid #34415b;
+  padding:16px;margin-bottom:17px;border-radius:19px;
+  background:#0d1728;border:1px solid #34415b;
 }
-.profile-heading {
-  display:flex;align-items:center;gap:11px;margin-bottom:8px;
-}
-.profile-icon {
-  width:43px;height:43px;border-radius:15px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#087cf7,#6542ef);
-  font-size:22px;flex-shrink:0;
-}
+.profile-heading {display:flex;align-items:center;gap:13px;margin-bottom:13px}
 .profile-heading h3 {margin:0;font-size:16px}
 .profile-heading p {margin:4px 0 0}
-.profile-card label {
-  display:block;font-size:12px;color:var(--muted);margin-top:10px;
+.avatar {
+  width:58px;height:58px;flex-shrink:0;
+  border-radius:50%;object-fit:cover;
+  background:linear-gradient(135deg,#087cf7,#6542ef);
+  border:2px solid #647da8;
 }
+.profile-avatar {width:76px;height:76px}
+.avatar-placeholder {
+  display:grid;place-items:center;font-size:27px;
+}
+.profile-card label {display:block;font-size:12px;color:var(--muted);margin-top:10px}
 .profile-card input,.profile-card textarea {margin:6px 0 0}
 .profile-card button {width:100%;margin-top:12px}
+.photo-buttons {display:flex;gap:8px;margin-top:10px}
+.photo-buttons button {flex:1;margin:0;padding:11px 8px;font-size:12px}
 #profileStatus {min-height:16px;margin:9px 0 0}
-.chat-top {
-  display:flex;align-items:center;gap:12px;
-  padding:3px 0 16px;border-bottom:1px solid var(--border);
-}
+.chat-top {display:flex;align-items:center;gap:12px;padding:3px 0 16px;border-bottom:1px solid var(--border)}
 .chat-avatar {
   width:51px;height:51px;flex-shrink:0;
   display:grid;place-items:center;border-radius:18px;
@@ -160,45 +113,26 @@ button:disabled {opacity:.5}
 #messages {
   display:flex;flex-direction:column;gap:12px;
   margin:15px 0;height:min(52vh,570px);min-height:260px;
-  overflow-y:auto;overscroll-behavior:contain;
-  padding:5px 2px 12px;scrollbar-width:thin;
-  scrollbar-color:#394966 transparent;
+  overflow-y:auto;overscroll-behavior:contain;padding:5px 2px 12px;
 }
+.message-row {display:flex;align-items:flex-end;gap:8px;max-width:92%}
+.message-row.mine {align-self:flex-end;flex-direction:row-reverse}
+.message-row .avatar {width:34px;height:34px;font-size:16px}
 .message {
-  max-width:85%;width:fit-content;
+  max-width:calc(100% - 42px);width:fit-content;
   padding:12px 15px;background:#222e44;
-  border:1px solid #ffffff0b;
-  border-radius:7px 19px 19px 19px;
+  border:1px solid #ffffff0b;border-radius:7px 19px 19px 19px;
   overflow-wrap:anywhere;line-height:1.45;
-  animation:appear .2s ease-out;
 }
-.message.mine {
-  align-self:flex-end;
-  background:linear-gradient(135deg,#176be6,#5944e9);
-  border-radius:19px 7px 19px 19px;
-}
-.message small {
-  display:block;color:#a9c9ff;
-  font-size:11px;font-weight:700;margin-bottom:5px;
-}
+.message.mine {background:linear-gradient(135deg,#176be6,#5944e9);border-radius:19px 7px 19px 19px}
+.message small {display:block;color:#a9c9ff;font-size:11px;font-weight:700;margin-bottom:5px}
 .message.mine small {color:#dceaff}
-@keyframes appear {
-  from {opacity:0;transform:translateY(5px)}
-  to {opacity:1;transform:translateY(0)}
-}
 .composer {
   display:flex;align-items:center;gap:9px;padding:7px;
   background:#0b1322;border:1px solid #34415b;border-radius:20px;
 }
-.composer input {
-  flex:1;width:0;margin:0;padding:12px 7px;
-  border:0;background:transparent;box-shadow:none;
-}
-.composer input:focus {box-shadow:none}
-.composer button {
-  width:47px;height:47px;padding:0;flex-shrink:0;
-  border-radius:16px;font-size:22px;
-}
+.composer input {flex:1;width:0;margin:0;padding:12px 7px;border:0;background:transparent;box-shadow:none}
+.composer button {width:47px;height:47px;padding:0;flex-shrink:0;border-radius:16px;font-size:22px}
 #chatStatus {text-align:center;min-height:18px;margin:11px 0 0}
 .footer-note {text-align:center;color:#63718a;font-size:11px;margin-top:17px}
 @media(min-width:700px) {
@@ -210,7 +144,6 @@ button:disabled {opacity:.5}
   main {padding-left:10px;padding-right:10px}
   .panel {padding:15px;border-radius:20px}
   .brand {font-size:17px}
-  .message {max-width:91%}
 }
 </style>
 </head>
@@ -218,10 +151,7 @@ button:disabled {opacity:.5}
 <body>
 <header>
   <div class="header-inner">
-    <div class="brand">
-      <div class="logo">M</div>
-      <span>Mira Messenger</span>
-    </div>
+    <div class="brand"><div class="logo">M</div><span>Mira Messenger</span></div>
     <span style="font-size:12px;color:#8f9bb5">✦ Общение без границ</span>
   </div>
 </header>
@@ -231,15 +161,12 @@ button:disabled {opacity:.5}
   <div style="font-size:35px;margin-bottom:12px">👋</div>
   <h2>Добро пожаловать!</h2>
   <p class="muted">Войди в Mira или создай аккаунт, чтобы общаться с друзьями.</p>
-
   <input id="email" type="email" placeholder="Электронная почта" autocomplete="email">
   <input id="password" type="password" placeholder="Пароль" autocomplete="current-password">
-
   <div class="actions">
     <button id="register">Регистрация</button>
     <button id="login" class="secondary">Войти</button>
   </div>
-
   <p id="status"></p>
   <p class="footer-note">Mira Messenger · Твой мир общения 💙</p>
 </section>
@@ -253,11 +180,19 @@ button:disabled {opacity:.5}
 
     <section class="profile-card">
       <div class="profile-heading">
-        <div class="profile-icon">👤</div>
+        <img id="profileAvatar" class="avatar profile-avatar hidden" alt="Моя аватарка">
+        <div id="profileAvatarPlaceholder" class="avatar profile-avatar avatar-placeholder">👤</div>
         <div>
           <h3>Мой профиль</h3>
-          <p class="muted">Настрой, как тебя видят другие</p>
+          <p class="muted">Твоя фотография и информация</p>
         </div>
+      </div>
+
+      <input id="avatarFile" type="file" accept="image/*" class="hidden">
+
+      <div class="photo-buttons">
+        <button id="choosePhoto" type="button">📷 Изменить фото</button>
+        <button id="removePhoto" type="button" class="secondary">Удалить фото</button>
       </div>
 
       <label for="profileName">Имя пользователя</label>
@@ -276,19 +211,16 @@ button:disabled {opacity:.5}
         <h2>Общий чат</h2>
         <span class="online">● Mira Messenger</span>
       </div>
-      <span style="font-size:23px">⋮</span>
     </div>
 
     <div class="chat-heading">Сообщения</div>
     <p class="muted chat-description">Общайся с пользователями Mira в реальном времени.</p>
-
     <div id="messages"></div>
 
     <div class="composer">
       <input id="message" placeholder="Написать сообщение..." maxlength="2000" autocomplete="off">
       <button id="send" aria-label="Отправить">➤</button>
     </div>
-
     <p id="chatStatus" class="muted"></p>
     <p class="footer-note">Mira Messenger 💙</p>
   </div>
@@ -300,10 +232,7 @@ button:disabled {opacity:.5}
 const SUPABASE_URL = "https://kcfzffcrcrdjlhivyvro.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__0mZj9scOkeCn27EcjSlww_Kn-MdNqK";
 
-const client = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const authBox = document.getElementById("auth");
 const chatBox = document.getElementById("chat");
@@ -313,18 +242,36 @@ const messagesBox = document.getElementById("messages");
 
 let currentUser = null;
 let subscription = null;
-let profileNames = {};
+let profileData = {};
 
 function showStatus(text) {
   statusBox.textContent = text;
 }
-
 function showChatStatus(text) {
   chatStatus.textContent = text;
 }
-
 function showProfileStatus(text) {
   document.getElementById("profileStatus").textContent = text;
+}
+
+function setAvatar(image, placeholder, url) {
+  if (url) {
+    image.src = url;
+    image.classList.remove("hidden");
+    placeholder.classList.add("hidden");
+  } else {
+    image.removeAttribute("src");
+    image.classList.add("hidden");
+    placeholder.classList.remove("hidden");
+  }
+}
+
+function updateMyAvatar(url) {
+  setAvatar(
+    document.getElementById("profileAvatar"),
+    document.getElementById("profileAvatarPlaceholder"),
+    url
+  );
 }
 
 async function showScreen(user) {
@@ -340,7 +287,7 @@ async function showScreen(user) {
     subscribeMessages();
   } else {
     messagesBox.replaceChildren();
-    profileNames = {};
+    profileData = {};
     if (subscription) {
       client.removeChannel(subscription);
       subscription = null;
@@ -358,7 +305,7 @@ async function register() {
   }
 
   showStatus("Создаём аккаунт...");
-  const {data, error} = await client.auth.signUp({email, password});
+  const {data,error} = await client.auth.signUp({email,password});
 
   if (error) {
     showStatus(error.message);
@@ -383,7 +330,7 @@ async function login() {
   }
 
   showStatus("Выполняется вход...");
-  const {data, error} = await client.auth.signInWithPassword({email, password});
+  const {data,error} = await client.auth.signInWithPassword({email,password});
 
   if (error) {
     showStatus(error.message);
@@ -405,21 +352,22 @@ async function loadProfile() {
 
   showProfileStatus("Загружаем профиль...");
 
-  const {data, error} = await client
+  const {data,error} = await client
     .from("profiles")
-    .select("id, username, bio")
-    .eq("id", currentUser.id)
+    .select("id, username, bio, avatar_url")
+    .eq("id",currentUser.id)
     .maybeSingle();
 
   if (error) {
-    showProfileStatus("Ошибка загрузки профиля: " + error.message);
+    showProfileStatus("Ошибка загрузки: " + error.message);
     return;
   }
 
   if (data) {
     document.getElementById("profileName").value = data.username || "";
     document.getElementById("profileBio").value = data.bio || "";
-    profileNames[currentUser.id] = data.username || "Пользователь";
+    profileData[currentUser.id] = data;
+    updateMyAvatar(data.avatar_url);
     showProfileStatus("");
     return;
   }
@@ -428,13 +376,9 @@ async function loadProfile() {
     ? currentUser.email.split("@")[0]
     : "Пользователь";
 
-  const {data:created, error:createError} = await client
+  const {data:created,error:createError} = await client
     .from("profiles")
-    .insert({
-      id: currentUser.id,
-      username: defaultName,
-      bio: ""
-    })
+    .insert({id:currentUser.id,username:defaultName,bio:""})
     .select()
     .single();
 
@@ -443,10 +387,108 @@ async function loadProfile() {
     return;
   }
 
+  profileData[currentUser.id] = created;
   document.getElementById("profileName").value = created.username;
-  document.getElementById("profileBio").value = created.bio || "";
-  profileNames[currentUser.id] = created.username;
+  document.getElementById("profileBio").value = "";
+  updateMyAvatar(null);
   showProfileStatus("Твой профиль создан!");
+}
+
+async function uploadAvatar(file) {
+  if (!currentUser || !file) return;
+
+  if (!file.type.startsWith("image/")) {
+    showProfileStatus("Выбери файл изображения.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    showProfileStatus("Фотография должна быть не больше 5 МБ.");
+    return;
+  }
+
+  const button = document.getElementById("choosePhoto");
+  button.disabled = true;
+  showProfileStatus("Загружаем фотографию...");
+
+  const extension = (file.name.split(".").pop() || "jpg")
+    .toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
+
+  const filePath = currentUser.id + "/" + crypto.randomUUID() + "." + extension;
+
+  const {error:uploadError} = await client.storage
+    .from("avatars")
+    .upload(filePath,file,{
+      contentType:file.type,
+      cacheControl:"3600",
+      upsert:false
+    });
+
+  if (uploadError) {
+    button.disabled = false;
+    showProfileStatus("Ошибка загрузки: " + uploadError.message);
+    return;
+  }
+
+  const {data:urlData} = client.storage
+    .from("avatars")
+    .getPublicUrl(filePath);
+
+  const avatarUrl = urlData.publicUrl;
+
+  const {error:updateError} = await client
+    .from("profiles")
+    .update({
+      avatar_url:avatarUrl,
+      updated_at:new Date().toISOString()
+    })
+    .eq("id",currentUser.id);
+
+  button.disabled = false;
+
+  if (updateError) {
+    showProfileStatus("Фото загружено, но профиль не обновился: " + updateError.message);
+    return;
+  }
+
+  if (profileData[currentUser.id]) {
+    profileData[currentUser.id].avatar_url = avatarUrl;
+  }
+
+  updateMyAvatar(avatarUrl);
+  showProfileStatus("Фотография профиля обновлена! ✓");
+  await loadMessages();
+}
+
+async function removeAvatar() {
+  if (!currentUser) return;
+
+  const button = document.getElementById("removePhoto");
+  button.disabled = true;
+  showProfileStatus("Удаляем фотографию...");
+
+  const {error} = await client
+    .from("profiles")
+    .update({
+      avatar_url:null,
+      updated_at:new Date().toISOString()
+    })
+    .eq("id",currentUser.id);
+
+  button.disabled = false;
+
+  if (error) {
+    showProfileStatus("Ошибка: " + error.message);
+    return;
+  }
+
+  if (profileData[currentUser.id]) {
+    profileData[currentUser.id].avatar_url = null;
+  }
+
+  updateMyAvatar(null);
+  showProfileStatus("Фотография удалена из профиля.");
+  await loadMessages();
 }
 
 async function saveProfile() {
@@ -460,11 +502,6 @@ async function saveProfile() {
     return;
   }
 
-  if (username.length > 40 || bio.length > 200) {
-    showProfileStatus("Проверь длину имени и описания.");
-    return;
-  }
-
   const button = document.getElementById("saveProfile");
   button.disabled = true;
   showProfileStatus("Сохраняем...");
@@ -474,9 +511,9 @@ async function saveProfile() {
     .update({
       username,
       bio,
-      updated_at: new Date().toISOString()
+      updated_at:new Date().toISOString()
     })
-    .eq("id", currentUser.id);
+    .eq("id",currentUser.id);
 
   button.disabled = false;
 
@@ -485,37 +522,58 @@ async function saveProfile() {
     return;
   }
 
-  profileNames[currentUser.id] = username;
+  if (profileData[currentUser.id]) {
+    profileData[currentUser.id].username = username;
+    profileData[currentUser.id].bio = bio;
+  }
+
   showProfileStatus("Профиль сохранён! ✓");
   await loadMessages();
 }
 
 function addMessage(message) {
-  const item = document.createElement("div");
-  item.className = "message" +
-    (message.sender_id === currentUser?.id ? " mine" : "");
+  const mine = message.sender_id === currentUser?.id;
+  const row = document.createElement("div");
+  row.className = "message-row" + (mine ? " mine" : "");
+
+  const avatar = document.createElement("img");
+  avatar.className = "avatar";
+  avatar.alt = "Аватар";
+
+  const authorProfile = profileData[message.sender_id];
+  if (authorProfile?.avatar_url) {
+    avatar.src = authorProfile.avatar_url;
+  } else {
+    avatar.src = "";
+    avatar.classList.add("avatar-placeholder");
+    avatar.alt = "👤";
+  }
+
+  const bubble = document.createElement("div");
+  bubble.className = "message";
 
   const author = document.createElement("small");
   author.textContent =
-    profileNames[message.sender_id] ||
+    authorProfile?.username ||
     message.sender_email ||
     "Пользователь";
 
   const body = document.createElement("div");
   body.textContent = message.body;
 
-  item.append(author, body);
-  messagesBox.appendChild(item);
+  bubble.append(author,body);
+  row.append(avatar,bubble);
+  messagesBox.appendChild(row);
   messagesBox.scrollTop = messagesBox.scrollHeight;
 }
 
 async function loadMessages() {
   showChatStatus("Загружаем сообщения...");
 
-  const {data, error} = await client
+  const {data,error} = await client
     .from("messages")
     .select("*")
-    .order("created_at", {ascending:true})
+    .order("created_at",{ascending:true})
     .limit(100);
 
   if (error) {
@@ -526,14 +584,14 @@ async function loadMessages() {
   const ids = [...new Set(data.map(m => m.sender_id).filter(Boolean))];
 
   if (ids.length) {
-    const {data:profiles, error:profilesError} = await client
+    const {data:profiles,error:profileError} = await client
       .from("profiles")
-      .select("id, username")
-      .in("id", ids);
+      .select("id,username,bio,avatar_url")
+      .in("id",ids);
 
-    if (!profilesError && profiles) {
+    if (!profileError && profiles) {
       profiles.forEach(profile => {
-        profileNames[profile.id] = profile.username || "Пользователь";
+        profileData[profile.id] = profile;
       });
     }
   }
@@ -550,7 +608,7 @@ function subscribeMessages() {
     .channel("mira-public-messages")
     .on(
       "postgres_changes",
-      {event:"INSERT", schema:"public", table:"messages"},
+      {event:"INSERT",schema:"public",table:"messages"},
       payload => {
         if (currentUser) addMessage(payload.new);
       }
@@ -568,9 +626,9 @@ async function sendMessage() {
   document.getElementById("send").disabled = true;
 
   const {error} = await client.from("messages").insert({
-    sender_id: currentUser.id,
-    sender_email: currentUser.email,
-    body: body
+    sender_id:currentUser.id,
+    sender_email:currentUser.email,
+    body
   });
 
   input.disabled = false;
@@ -591,12 +649,24 @@ document.getElementById("logout").onclick = logout;
 document.getElementById("send").onclick = sendMessage;
 document.getElementById("saveProfile").onclick = saveProfile;
 
-document.getElementById("message").addEventListener("keydown", event => {
+document.getElementById("choosePhoto").onclick = () => {
+  document.getElementById("avatarFile").click();
+};
+
+document.getElementById("avatarFile").addEventListener("change",event => {
+  const file = event.target.files?.[0];
+  if (file) uploadAvatar(file);
+  event.target.value = "";
+});
+
+document.getElementById("removePhoto").onclick = removeAvatar;
+
+document.getElementById("message").addEventListener("keydown",event => {
   if (event.key === "Enter") sendMessage();
 });
 
 async function start() {
-  const {data, error} = await client.auth.getSession();
+  const {data,error} = await client.auth.getSession();
 
   if (error) {
     showStatus(error.message);
@@ -605,7 +675,7 @@ async function start() {
 
   await showScreen(data.session?.user || null);
 
-  client.auth.onAuthStateChange((_event, session) => {
+  client.auth.onAuthStateChange((_event,session) => {
     showScreen(session?.user || null);
   });
 }
